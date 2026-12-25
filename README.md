@@ -8,7 +8,7 @@ It's a work in progress, so the file here is always the latest version (currentl
 
 1. Open [Unofficial-LinkedIn-Wrapped.md](Unofficial-LinkedIn-Wrapped.md) and press the download button at the top of the file.
 2. Attach it to a new chat in Claude or ChatGPT and ask "What's my Wrapped?"
-3. Answer two questions: which version you want, and who tells you, **The Sarcastic One** or **The Hype Friend**. It shows you where to get your data along the way.
+3. Answer two questions: which version you want, and who tells you, **The Sarcastic Friend** or **The Hyped Friend**. It shows you where to get your data along the way.
 
 Your AI needs to be able to run code in the chat. If it can't, it will say so instead of guessing your numbers.
 
