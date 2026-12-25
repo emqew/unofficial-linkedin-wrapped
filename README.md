@@ -2,31 +2,29 @@
 
 Your own Claude or ChatGPT turns your LinkedIn data into a short, funny recap of your 2026. You get a PDF you can post on LinkedIn and a recap image to share on its own.
 
-It's a work in progress, so the file here is always the latest version (currently v3.2).
+It's a work in progress, so the file here is always the latest version (currently v3.3.1).
 
-## 1. Get your data
+## How it works
 
-| Version | What you need | What it covers |
-|---|---|---|
-| **Short**, 8 cards | Your analytics export (.xlsx) | How your posts did |
-| **Long**, up to 14 cards | The same export, plus your full data archive (.zip) | All of that, plus what you got up to and who LinkedIn thinks you are |
-
-- **Analytics export:** [open your LinkedIn analytics](https://www.linkedin.com/analytics/creator/content/), choose "Past 365 days" and press Export.
-- **Full data archive:** [request it here](https://www.linkedin.com/mypreferences/d/download-my-data) and choose the larger download. LinkedIn emails it to you within 24 hours, and the download link works for 72 hours.
-
-LinkedIn analytics only go back 365 days, so export early in January to keep the start of 2026.
-
-## 2. Get the Wrapped file
-
-Open [LinkedIn-Wrapped.md](LinkedIn-Wrapped.md) and press the download button at the top of the file.
-
-## 3. Ask for your Wrapped
-
-1. Start a new chat in Claude or ChatGPT.
-2. Attach the Wrapped file and your data.
-3. Ask "What's my Wrapped?" and choose who tells you: **The Sarcastic One** or **The Hype Friend**.
+1. Open [Unofficial-LinkedIn-Wrapped.md](Unofficial-LinkedIn-Wrapped.md) and press the download button at the top of the file.
+2. Attach it to a new chat in Claude or ChatGPT and ask "What's my Wrapped?"
+3. Answer two questions: which version you want, and who tells you, **The Sarcastic One** or **The Hype Friend**. It shows you where to get your data along the way.
 
 Your AI needs to be able to run code in the chat. If it can't, it will say so instead of guessing your numbers.
+
+## The two versions
+
+| Version | The data it asks for | What it covers |
+|---|---|---|
+| **Quick**, 8 cards | Your analytics export (.xlsx) | How your posts did |
+| **Full**, up to 14 cards | The same export, plus your data archive (.zip) | All of that, plus what you got up to and who LinkedIn thinks you are |
+
+You don't need any of it to start. If you already know you want the full one, it helps to request the archive first, because LinkedIn can take up to 24 hours to email it.
+
+- **Analytics export:** [open your LinkedIn analytics](https://www.linkedin.com/analytics/creator/content/), choose "Past 365 days" and press Export.
+- **Data archive:** [request it here](https://www.linkedin.com/mypreferences/d/download-my-data) and choose the complete archive. The download link works for 72 hours.
+
+LinkedIn analytics only go back 365 days, so export early in January to keep the start of 2026.
 
 ## What happens to your data
 
