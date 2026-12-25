@@ -2,7 +2,7 @@
 
 Your own Claude or ChatGPT turns your LinkedIn data into a short, funny recap of your 2026. You get a PDF you can post on LinkedIn and a recap image to share on its own.
 
-It's a work in progress, so the file here is always the latest version (currently v3.3.1).
+It's a work in progress, so the file here is always the latest version (currently v3.3.2).
 
 ## How it works
 
@@ -22,7 +22,7 @@ Your AI needs to be able to run code in the chat. If it can't, it will say so in
 You don't need any of it to start. If you already know you want the full one, it helps to request the archive first, because LinkedIn can take up to 24 hours to email it.
 
 - **Analytics export:** [open your LinkedIn analytics](https://www.linkedin.com/analytics/creator/content/), choose "Past 365 days" and press Export.
-- **Data archive:** [request it here](https://www.linkedin.com/mypreferences/d/download-my-data) and choose the complete archive. The download link works for 72 hours.
+- **Data archive:** [request it here](https://www.linkedin.com/mypreferences/d/download-my-data) and choose the complete archive. LinkedIn sends two emails: use the file from the second one, which comes within about 24 hours. Its download link works for 72 hours.
 
 LinkedIn analytics only go back 365 days, so export early in January to keep the start of 2026.
 

@@ -1,4 +1,4 @@
-# Your Unofficial LinkedIn Wrapped • v3.3.1
+# Your Unofficial LinkedIn Wrapped • v3.3.2
 
 [r"""
 ]: #
@@ -26,7 +26,7 @@ If no export is attached yet, show exactly this menu, with its links, as a regul
 >
 > **1. The quick one** — 8 cards on how your posts did in 2026. Attach your LinkedIn analytics export (.xlsx). [Open your LinkedIn analytics](https://www.linkedin.com/analytics/creator/content/), select “Past 365 days” and press Export.
 >
-> **2. The full one** — up to 14 cards. The same 8, plus what you got up to all year and who LinkedIn thinks you are. Attach the analytics export and your LinkedIn data archive (.zip). [Request the archive here](https://www.linkedin.com/mypreferences/d/download-my-data) and choose the option to download your complete data archive. It can take up to 24 hours to arrive.
+> **2. The full one** — up to 14 cards. The same 8, plus what you got up to all year and who LinkedIn thinks you are. Attach the analytics export and your LinkedIn data archive (.zip). [Request the archive here](https://www.linkedin.com/mypreferences/d/download-my-data) and choose the option to download your complete data archive. LinkedIn sends two emails: the first comes within minutes and holds only part of your data, and the complete archive follows within about 24 hours. Use the file from the second email.
 >
 > Only your posts, comments, reactions, saves, poll votes, ad clicks and LinkedIn’s labels for you are read. Messages, connections and searches stay unopened.
 >
@@ -60,7 +60,7 @@ python Unofficial-LinkedIn-Wrapped.md facts "their-export.xlsx"
 
 Use actual paths. For ZIP only replace the XLSX argument with the ZIP. For both append the quoted ZIP path. All numbers must come from facts.json. If code execution is unavailable, stop and say so.
 
-Read facts.mode and facts.quick. Copy quick.coverage.label exactly at top level and on partial covers and recaps. This edition is about 2026 and the script counts 2026 only, whenever the files were exported. An archive exported before the end of the year stops at its export date. Combined activity stops at the earlier cutoff. Use dates as recorded. Archive counts reflect available records through export time. facts.periods lists the dates each file covers, for the short note in Step 7. If an archive could not be used, mention that briefly after delivery.
+Read facts.mode and facts.quick. Copy quick.coverage.label exactly at top level and on partial covers and recaps. This edition is about 2026 and the script counts 2026 only, whenever the files were exported. An archive exported before the end of the year stops at its export date. Combined activity stops at the earlier cutoff. Use dates as recorded. Archive counts reflect available records through export time. facts.periods lists the dates each file covers, for the short note in Step 7. If an archive could not be used, mention that briefly after delivery. The usual cause is the file from the first of LinkedIn’s two emails, which lacks posts, comments and reactions, so suggest waiting for the second email.
 
 ## Step 3. Check privately and continue immediately
 
@@ -154,7 +154,7 @@ Write the cards in this order. Skip any card whose facts are missing, without re
 | Your month | Your best month | The best month's impressions. Its share of the year goes in detail | The quietest month (low_comparison). The multiplier, if supplied |
 | Your best follower day | Your best follower day | New followers that day, with its date | The weekday. Whether other days tied |
 | Who follows you vs who sees you | Your audience | The top location for followers and for viewers | Whether the two match. No setup |
-| Your shares | What you shared | shares recorded | Active dates or the peak |
+| Your shares | What you shared | shares recorded | Active dates, the peak, or the weekday shared on most (busiest_weekday), when supplied |
 | Your comments | In the comments | comments you left | Peak date and count |
 | Your reactions | Your reactions | reactions you gave | The reaction used most (top_reaction), active dates or the peak |
 | When nobody is watching | When nobody’s watching | The biggest of the quiet totals | The other quiet totals, as supporting values |
@@ -257,7 +257,7 @@ Write the single-voice JSON to copy.json and run this command immediately.
 python Unofficial-LinkedIn-Wrapped.md render copy.json
 ```
 
-Always deliver the renderer’s exact filenames. They look like Unofficial-LinkedIn-Wrapped-YEAR-Hyped-Claude or Unofficial-LinkedIn-Wrapped-YEAR-Sarcastic-ChatGPT, followed by .pdf or -Recap.png. The last part is your made_with name, so the reader can tell results from different assistants apart. The display names are Hyped and Sarcastic. Keep the internal voice keys unchanged. Check both files. Look at the recap PNG by itself and fix it if a stranger couldn't follow it. Return the PDF first and the recap PNG second as download links. Avoid spoilers in link labels, previews, text and filenames. After the links, add one or two plain lines saying which dates the data covers, from facts.periods. For example: “FYI: your post performance covers 1 January to 25 December 2026, from your analytics export. Your own activity covers 1 January to 24 December, from your data archive.” When same_dates is true, or only one file was shared, one line is enough. A gap of a few days between the two files is normal, because the archive takes time to arrive, so state the dates as practical information without slide numbers, apologies or warnings. Keep any line about post links just as brief. Offer edits only after delivery. If a copy or coverage check fails, silently correct the affected fields against facts.json and retry. Never bypass the renderer. If rendering fails, fix the copy length without changing facts or explain the blocker.
+Always deliver the renderer’s exact filenames. They look like Unofficial-LinkedIn-Wrapped-YEAR-Hyped-Claude or Unofficial-LinkedIn-Wrapped-YEAR-Sarcastic-ChatGPT, followed by .pdf or -Recap.png. The last part is your made_with name, so the reader can tell results from different assistants apart. The display names are Hyped and Sarcastic. Keep the internal voice keys unchanged. Check both files. Look at the recap PNG by itself and fix it if a stranger couldn't follow it. Return the PDF first and the recap PNG second as download links. Avoid spoilers in link labels, previews, text and filenames. After the links, add one or two plain lines saying which dates the data covers, from facts.periods. For example: “FYI: your post performance covers 1 January to 25 December 2026, from your analytics export. Your own activity covers 1 January to 24 December, from your data archive.” When same_dates is true, or only one file was shared, one line is enough. A gap of a few days between the two files is normal, because the archive takes time to arrive, so state the dates as practical information without slide numbers, apologies or warnings. Keep any line about post links just as brief. Close with one short, plain line inviting the reader to tag Marcela Quintela if they post their Wrapped on LinkedIn, so she gets to see it. Say it once and keep it light. Offer edits only after delivery. If a copy or coverage check fails, silently correct the affected fields against facts.json and retry. Never bypass the renderer. If rendering fails, fix the copy length without changing facts or explain the blocker.
 
 <details>
 
@@ -632,6 +632,10 @@ def activity_facts(path,q,notes):
         days=Counter(r[0] for r in rows)
         peak=max(days.values())
         item=dict(total=len(rows),unit=ACTIVITY[card],active_dates=len(days),peak_date=nice(min(d for d in days if days[d]==peak)),peak_count=peak,tied=list(days.values()).count(peak)>1)
+        if name=='Shares':
+            wd=Counter(DAYS[r[0].weekday()] for r in rows).most_common(2)
+            if wd[0][1]>=3 and (len(wd)==1 or wd[0][1]>wd[1][1]):  # a clear favourite only
+                item['busiest_weekday']=dict(name=wd[0][0],count=wd[0][1],share_pct=pct(wd[0][1],len(rows)))
         kinds=Counter(str(r[2]).strip().upper() for r in rows if r[2]) if name=='Reactions' else None
         if kinds:
             top,n=kinds.most_common(1)[0]
@@ -673,7 +677,7 @@ def collect(paths):
         try:
             year=activity_facts(archives[0],q,notes)
         except (ValueError,RuntimeError,zipfile.BadZipFile,csv.Error,OSError):
-            if not books: raise ValueError('No usable LinkedIn activity. Supply the original ZIP or analytics XLSX.')
+            if not books: raise ValueError('No usable LinkedIn activity. This may be the file from the first of LinkedIn’s two emails. Supply the complete archive ZIP from the second email, or the analytics XLSX.')
             notes.append('Archive unavailable or outside the analytics period. Used analytics only.')
     periods={}
     if books: periods['performance']=q['coverage']['label']
