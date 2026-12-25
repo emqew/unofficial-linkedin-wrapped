@@ -6,7 +6,7 @@ It's a work in progress, so the file here is always the latest version (currentl
 
 ## How it works
 
-1. Open [Unofficial-LinkedIn-Wrapped.md](Unofficial-LinkedIn-Wrapped.md) and press the download button at the top of the file.
+1. Open [Unofficial-LinkedIn-Wrapped.md](Unofficial-LinkedIn-Wrapped.md) and download it: the arrow icon just above the text on a computer, or the three dots in the same spot on a phone, then Download. There's also a direct download button at [b2b-bnb.com/wrapped](https://b2b-bnb.com/wrapped).
 2. Attach it to a new chat in Claude or ChatGPT and ask "What's my Wrapped?"
 3. Answer two questions: which version you want, and who tells you, **The Sarcastic Friend** or **The Hyped Friend**. It shows you where to get your data along the way.
 
